@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sand Shower · Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/cam-20.css">
+  <script>try { if (localStorage.getItem('playground-mode') === 'light') document.documentElement.dataset.mode = 'light'; } catch {}</script>
+</head>
+<body class="experience" data-theme="sand">
+  <div class="toolbar ui">
+    <div class="title"><h1>Sand Shower</h1></div>
+    <div class="actions">
+      <button id="btn-snap" title="Vanish or return (S)">snap</button>
+      <button id="btn-capture" title="Take a picture of the room without you (B)">capture room</button>
+      <button id="btn-clear" title="Clear the sand (C)">clear</button>
+    </div>
+  </div>
+
+
+  <div class="viewport">
+  <main class="frame">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="stage"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="start-card">
+        <p class="lead">Raise your hand to pour sand. Snap to vanish, and snap again to return.</p>
+        <button class="start" id="btn-start">Start camera</button>
+        <p class="privacy" id="overlay-msg">Everything runs on your device. Nothing is uploaded.</p>
+        <p class="fallback">No camera? Press <kbd>Esc</kbd> to try it on a stand-in figure: drag up and down for sand, and press <kbd>S</kbd> to snap.</p>
+      </div>
+    </div>
+  </main>
+  </div>
+
+  <div class="below">
+  <div class="status ui" id="status">
+    <span class="chip" id="chip-camera">Camera: –</span>
+    <span class="chip" id="chip-hand">Hand: –</span>
+    <span class="chip" id="chip-sand">Sand: 0%</span>
+    <span class="chip" id="chip-you">You: here</span>
+  </div>
+    <div class="hint ui" id="hint">
+      <span>Raise your hand for more sand</span>
+      <span>Snap your fingers to vanish</span>
+      <span>Snap again to return</span>
+    </div>
+  </div>
+
+  <script type="module" src="../../assets/js/ui-21.js"></script>
+  <script type="module" src="main-20.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fog Mirror · Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/cam-20.css">
+  <script>try { if (localStorage.getItem('playground-mode') === 'light') document.documentElement.dataset.mode = 'light'; } catch {}</script>
+</head>
+<body class="experience" data-theme="fog">
+  <div class="toolbar ui">
+    <div class="title"><h1>Fog Mirror</h1></div>
+    <div class="actions">
+      <button id="btn-fog" title="Fog the whole screen (F)">fog all</button>
+      <button id="btn-clear" title="Clear all fog (C)">clear</button>
+      <button id="btn-settings" title="Settings" aria-label="Settings">settings</button>
+      <button id="btn-debug" title="Debug overlay (D)">debug</button>
+    </div>
+  </div>
+
+  <div class="settings ui" id="settings" hidden>
+    <label>Fist does
+      <select id="set-fist">
+        <option value="clear">Wipe it all clean</option>
+        <option value="fog">Re-fog (erase writing only)</option>
+      </select>
+    </label>
+    <label>Pen size <input type="range" id="set-pen" min="0.5" max="2" step="0.1" value="1"></label>
+    <label>Edge reach (left / right) <input type="range" id="set-reach" min="0" max="0.25" step="0.01" value="0.25"></label>
+    <label>Mouth sensitivity <input type="range" id="set-mouth" min="0.12" max="0.6" step="0.01" value="0.3"></label>
+    <label class="check"><input type="checkbox" id="set-drips"> Water drips from writing</label>
+    <label class="check"><input type="checkbox" id="set-evap"> Fog slowly evaporates</label>
+  </div>
+
+  <div class="viewport">
+  <main class="frame">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="stage"></canvas>
+    <pre class="debug" id="debug" hidden></pre>
+    <div class="overlay" id="overlay">
+      <div class="start-card">
+        <p class="lead">Open your mouth to fog the glass, pinch to write, and make a fist to wipe.</p>
+        <button class="start" id="btn-start">Start camera</button>
+        <p class="privacy" id="overlay-msg">Everything runs on your device. Nothing is uploaded.</p>
+        <p class="fallback">No camera? Press <kbd>Esc</kbd>, then hold <kbd>Space</kbd> to breathe at the cursor, drag to write, <kbd>Shift</kbd>+drag to wipe.</p>
+      </div>
+    </div>
+  </main>
+  </div>
+
+  <div class="below">
+  <div class="status ui" id="status">
+    <span class="chip" id="chip-face">Face: –</span>
+    <span class="chip" id="chip-mouth">Mouth: –</span>
+    <span class="chip" id="chip-hand">Hand: –</span>
+  </div>
+    <div class="hint ui" id="hint">
+      <span>Open your mouth to fog the glass</span>
+      <span>Pinch to write</span>
+      <span>Fist to wipe</span>
+    </div>
+  </div>
+
+  <script type="module" src="../../assets/js/ui-21.js"></script>
+  <script type="module" src="main-12.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musical Strings · Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/cam-20.css">
+  <script>try { if (localStorage.getItem('playground-mode') === 'light') document.documentElement.dataset.mode = 'light'; } catch {}</script>
+</head>
+<body class="experience" data-theme="strings">
+  <div class="toolbar ui">
+    <div class="title"><h1>Musical Strings</h1></div>
+    <div class="actions">
+      <button id="btn-undo" title="Remove the last string (Z)">undo</button>
+      <button id="btn-clear" title="Remove all strings (C)">clear</button>
+      <button id="btn-settings" title="Settings" aria-label="Settings">settings</button>
+      <button id="btn-debug" title="Debug overlay (D)">debug</button>
+    </div>
+  </div>
+
+  <div class="settings ui" id="settings" hidden>
+    <label>Volume <input type="range" id="set-volume" min="0" max="1" step="0.05" value="0.8"></label>
+  </div>
+
+  <div class="viewport">
+  <main class="frame">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="stage"></canvas>
+    <pre class="debug" id="debug" hidden></pre>
+    <div class="overlay" id="overlay">
+      <div class="start-card">
+        <p class="lead">Pinch with both hands to stretch a string, let go, then touch it to play. Sound on!</p>
+        <button class="start" id="btn-start">Start camera</button>
+        <p class="privacy" id="overlay-msg">Everything runs on your device. Nothing is uploaded.</p>
+        <p class="fallback">No camera? Press <kbd>Esc</kbd>, then drag to draw a string, sweep the mouse across it to play.</p>
+      </div>
+    </div>
+  </main>
+  </div>
+
+  <div class="below">
+  <div class="status ui" id="status">
+    <span class="chip" id="chip-camera">Camera: –</span>
+    <span class="chip" id="chip-hand">Hands: –</span>
+    <span class="chip" id="chip-count">Strings: 0</span>
+  </div>
+    <div class="hint ui" id="hint">
+      <span>Pinch with both hands to stretch a string</span>
+      <span>Let go to fix it</span>
+      <span>Touch to play</span>
+    </div>
+  </div>
+
+  <script type="module" src="../../assets/js/ui-21.js"></script>
+  <script type="module" src="main-20.js"></script>
+</body>
+</html>
