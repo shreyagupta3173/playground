@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lemonade Lab · Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/ui-13.css">
+  <script>try { if (localStorage.getItem('playground-mode') === 'light') document.documentElement.dataset.mode = 'light'; } catch {}</script>
+</head>
+<body class="experience" data-theme="lemonade">
+  <div class="toolbar ui">
+    <div class="title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4c2 2 3 3 1 5 1 5-3 11-9 10-2 2-3 1-5-1s-3-3-1-5C3 8 8 3 14 5c1-2 2-2 4-1zM8 13c0-3 2-5 5-5"/></svg><h1>Lemonade Lab</h1></div>
+  </div>
+
+  <div class="viewport">
+  <main class="frame">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="stage"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="start-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4c2 2 3 3 1 5 1 5-3 11-9 10-2 2-3 1-5-1s-3-3-1-5C3 8 8 3 14 5c1-2 2-2 4-1zM8 13c0-3 2-5 5-5"/></svg>
+        <p class="lead">Mixing and shaking is still being made. You can switch on the camera to see yourself here.</p>
+        <button class="start" id="btn-start">Start camera</button>
+        <p class="privacy" id="overlay-msg">Everything runs on your device. Nothing is uploaded.</p>
+        <p class="fallback"><a href="../../index-13.html">← Back to Home</a></p>
+      </div>
+    </div>
+  </main>
+  </div>
+  <div class="below">
+  <div class="status ui">
+    <span class="chip" id="chip-camera">Camera: off</span>
+  </div>
+    <div class="hint ui"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4c2 2 3 3 1 5 1 5-3 11-9 10-2 2-3 1-5-1s-3-3-1-5C3 8 8 3 14 5c1-2 2-2 4-1zM8 13c0-3 2-5 5-5"/></svg>Coming soon</span></div>
+  </div>
+
+  <script type="module" src="../../assets/js/ui-13.js"></script>
+  <script type="module" src="../../assets/js/preview-13.js"></script>
+</body>
+</html>

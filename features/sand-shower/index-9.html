@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sand Shower · Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/shell-9.css">
+</head>
+<body data-theme="sand">
+  <div class="toolbar ui">
+    <div class="title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18M6 21h12M7 3c0 6 5 6 5 9s-5 3-5 9M17 3c0 6-5 6-5 9s5 3 5 9"/></svg><h1 class="sparks">Sand Shower</h1></div>
+    <div class="actions">
+      <button class="pill" id="btn-mic" title="Listen for finger snaps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="label">Turn on mic</span></button>
+      <button class="pill" id="btn-snap" title="Vanish or return (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 9-12h-6z"/></svg><span class="label">Snap</span></button>
+      <button class="pill" id="btn-capture" title="Take a picture of the room without you (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="label">Capture background</span></button>
+      <button class="pill" id="btn-clear" title="Clear the sand (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span class="label">Clear sand</span></button>
+      <button class="pill" id="btn-settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10.5 3h3l.5 2.3 1.6.7 2-1.3 2.1 2.1-1.3 2 .7 1.6 2.3.5v3l-2.3.5-.7 1.6 1.3 2-2.1 2.1-2-1.3-1.6.7-.5 2.3h-3l-.5-2.3-1.6-.7-2 1.3-2.1-2.1 1.3-2-.7-1.6-2.3-.5v-3l2.3-.5.7-1.6-1.3-2 2.1-2.1 2 1.3 1.6-.7z"/></svg></button>
+    </div>
+  </div>
+
+  <div class="settings ui" id="settings" hidden>
+    <label>Camera darkness <input type="range" id="set-dark" min="0.2" max="0.92" step="0.02" value="0.68"></label>
+    <label>Snap hearing sensitivity <input type="range" id="set-mic" min="0" max="1" step="0.05" value="0.6"></label>
+  </div>
+
+  <div class="viewport">
+  <main class="frame">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="stage"></canvas>
+    <div class="sand-panel ui">
+      <span>Sand</span>
+      <input type="range" id="sand" min="0" max="100" step="1" value="0" aria-label="Amount of sand">
+      <output id="sand-value">0%</output>
+    </div>
+  </main>
+  </div>
+
+  <div class="below">
+  <div class="status ui" id="status">
+    <span class="chip" id="chip-camera">Camera: –</span>
+    <span class="chip" id="chip-hand">Hand: –</span>
+    <span class="chip" id="chip-you">You: here</span>
+    <span class="chip" id="chip-mic">Mic: off</span>
+  </div>
+    <div class="hint ui" id="hint">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18M6 21h12M7 3c0 6 5 6 5 9s-5 3-5 9M17 3c0 6-5 6-5 9s5 3 5 9"/></svg>Slide the bar to pour sand</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 9-12h-6z"/></svg>Snap your fingers to vanish</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/></svg>Snap again to return</span>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="card">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18M6 21h12M7 3c0 6 5 6 5 9s-5 3-5 9M17 3c0 6-5 6-5 9s5 3 5 9"/></svg><br>
+      <h1 class="sparks">Sand Shower</h1>
+      <p class="lead">Slide the bar on the right and white sand pours over your head. Snap your fingers to crumble into dust, and snap again to come back. Allow the microphone too, so it can hear your snap.</p>
+      <span class="burst"><button class="start" id="btn-start">Start camera</button></span>
+      <p class="privacy" id="overlay-msg">Everything runs on your device. Nothing is recorded or uploaded.</p>
+      <p class="tip">For the cleanest vanishing act, press <b>Capture background</b> first and step out of the picture for a few seconds.</p>
+      <p class="fallback">No camera? Press <kbd>Esc</kbd> to try it on a stand-in figure, and press <kbd>S</kbd> to snap.</p>
+    </div>
+  </div>
+
+  <script type="module" src="../../assets/js/shell-9.js"></script>
+  <script type="module" src="main-8.js"></script>
+</body>
+</html>
