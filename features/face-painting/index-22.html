@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face Painting · Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/cam-20.css">
+  <link rel="stylesheet" href="face-22.css">
+  <script>try { if (localStorage.getItem('playground-mode') === 'light') document.documentElement.dataset.mode = 'light'; } catch {}</script>
+  <style>.zoom { display: flex; align-items: center; gap: 12px; margin-right: 14px; }
+  .zoom button { min-width: 18px; } .zoom #btn-zoom-reset { min-width: 38px; } .zoom button:disabled { opacity: .4; cursor: default; }</style>
+</head>
+<body class="experience" data-theme="face">
+  <div class="toolbar ui">
+    <div class="title"><h1>Face Painting</h1></div>
+    <div class="actions">
+      <span class="zoom" role="group" aria-label="Zoom">
+        <button id="btn-zoom-out" title="Zoom out (-)" aria-label="Zoom out">−</button>
+        <button id="btn-zoom-reset" title="Back to normal view (0)">1×</button>
+        <button id="btn-zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+      </span>
+      <button id="btn-undo" title="Undo (Z)">undo</button>
+      <button id="btn-clear" title="Wash it all off (C)">wash off</button>
+    </div>
+  </div>
+
+  <div class="studio">
+    <aside class="palette-panel" aria-label="Paints and brushes">
+      <div class="palette">
+        <div id="pots"></div>
+        <label class="mix" title="Mix your own colour">+<input type="color" id="mix" value="#ff5fa2" aria-label="Mix your own colour"></label>
+      </div>
+      <div class="tool-row">
+        <button data-tool-button="paint" title="Paint brush (B)">paint</button>
+        <button data-tool-button="glitter" title="Glitter (G)">glitter</button>
+        <button data-tool-button="eraser" title="Eraser (E)">eraser</button>
+      </div>
+      <label class="size"><span class="dot" style="width:8px;height:8px"></span><input type="range" id="size" min="15" max="150" value="55" aria-label="Brush size"><span class="dot" style="width:24px;height:24px"></span></label>
+    </aside>
+
+    <main class="frame">
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="stage"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="start-card">
+          <p class="lead">Pick up a paint with your mouse and paint it onto your face. It moves with you!</p>
+          <button class="start" id="btn-start">Start camera</button>
+          <p class="privacy" id="overlay-msg">Everything runs on your device. Nothing is uploaded.</p>
+          <p class="fallback">No camera? Press <kbd>Esc</kbd> to paint a practice face.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="below">
+    <div class="status ui">
+      <span class="chip" id="chip-camera">Camera: off</span>
+      <span class="chip" id="chip-face">Practice face</span>
+      <span class="chip" id="chip-brush">Brush: –</span>
+    </div>
+    <div class="hint ui" id="hint">
+      <span>Click a paint to pick it up</span>
+      <span>Hold the mouse and paint</span>
+      <span>Scroll or pinch to zoom</span>
+      <span>Right-drag to move around</span>
+    </div>
+  </div>
+
+  <div id="brush-cursor" hidden aria-hidden="true"></div>
+  <div id="brush-ring" hidden aria-hidden="true"></div>
+
+  <script type="module" src="../../assets/js/ui-22.js"></script>
+  <script type="module" src="main-21.js"></script>
+</body>
+</html>
