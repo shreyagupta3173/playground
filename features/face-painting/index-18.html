@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face Painting · Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/ui-13.css">
+  <link rel="stylesheet" href="face-17.css">
+  <script>try { if (localStorage.getItem('playground-mode') === 'light') document.documentElement.dataset.mode = 'light'; } catch {}</script>
+</head>
+<body class="experience" data-theme="face">
+  <div class="toolbar ui">
+    <div class="title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c3 0 1-3 2-4s7 1 7-5c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg><h1>Face Painting</h1></div>
+    <div class="actions">
+      <button class="pill" id="btn-undo" title="Undo (Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/></svg><span class="label">Undo</span></button>
+      <button class="pill" id="btn-clear" title="Wash it all off (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span class="label">Wash off</span></button>
+    </div>
+  </div>
+
+  <div class="studio">
+    <aside class="palette-panel" aria-label="Paints and brushes">
+      <div class="palette">
+        <div id="pots"></div>
+        <label class="mix" title="Mix your own colour">+<input type="color" id="mix" value="#ff5fa2" aria-label="Mix your own colour"></label>
+      </div>
+      <div class="tool-row">
+        <button class="pill" data-tool-button="paint" title="Paint brush (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3l-9 10M11 13c-3-1-5 1-5 4 0 2-2 3-3 3 4 2 11 1 10-5z"/></svg>Paint</button>
+        <button class="pill" data-tool-button="glitter" title="Glitter (G)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8zM18 3v5M15.5 5.5h5M18 16v4M16 18h4"/></svg>Glitter</button>
+        <button class="pill" data-tool-button="eraser" title="Eraser (E)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l9-10 7 7-7 8H8zM9 9l7 7M13 20h8"/></svg>Eraser</button>
+      </div>
+      <label class="size"><span class="dot" style="width:8px;height:8px"></span><input type="range" id="size" min="15" max="150" value="55" aria-label="Brush size"><span class="dot" style="width:24px;height:24px"></span></label>
+    </aside>
+
+    <main class="frame">
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="stage"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="start-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c3 0 1-3 2-4s7 1 7-5c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg>
+          <p class="lead">Pick up a paint with your mouse and paint it onto your face. It moves with you!</p>
+          <button class="start" id="btn-start">Start camera</button>
+          <p class="privacy" id="overlay-msg">Everything runs on your device. Nothing is uploaded.</p>
+          <p class="fallback">No camera? Press <kbd>Esc</kbd> to paint a practice face.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="below">
+    <div class="status ui">
+      <span class="chip" id="chip-camera">Camera: off</span>
+      <span class="chip" id="chip-face">Practice face</span>
+      <span class="chip" id="chip-brush">Brush: –</span>
+    </div>
+    <div class="hint ui" id="hint">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c3 0 1-3 2-4s7 1 7-5c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg>Click a paint to pick it up</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3l-9 10M11 13c-3-1-5 1-5 4 0 2-2 3-3 3 4 2 11 1 10-5z"/></svg>Hold the mouse and paint</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>Move your head</span>
+    </div>
+  </div>
+
+  <div id="brush-cursor" hidden aria-hidden="true">
+    <svg class="eraser-icon" viewBox="0 0 60 60"><g transform="rotate(-40 30 30)" stroke="#5a2a45" stroke-width="2" stroke-linejoin="round"><rect x="15" y="9" width="30" height="42" rx="7" fill="#ff8fc0"/><path d="M15 34h30v10a7 7 0 0 1-7 7H22a7 7 0 0 1-7-7z" fill="#f4f1f8"/><path d="M15 24h30v10H15z" fill="#6aa8ff"/></g></svg>
+    <svg class="brush-icon" viewBox="0 0 60 60"><path class="tip" d="M4 56C5 48 7 41 13 38l9 9c-3 6-10 8-18 9z"/><path fill="#d9d4dc" d="M13 38l5-6 10 10-6 5z"/><path fill="#a8663a" d="M18 32L50 3c4-2 9 3 7 7L28 42z"/></svg>
+  </div>
+  <div id="brush-ring" hidden aria-hidden="true"></div>
+
+  <script type="module" src="../../assets/js/ui-18.js"></script>
+  <script type="module" src="main-16.js"></script>
+</body>
+</html>
