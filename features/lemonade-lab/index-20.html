@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lemonade Lab · Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/cam-20.css">
+  <script>try { if (localStorage.getItem('playground-mode') === 'light') document.documentElement.dataset.mode = 'light'; } catch {}</script>
+</head>
+<body class="experience" data-theme="lemonade">
+  <div class="toolbar ui">
+    <div class="title"><h1>Lemonade Lab</h1></div>
+    <div class="actions">
+      <button id="btn-restart" title="Start a new game (R)">new game</button>
+    </div>
+  </div>
+
+  <div class="viewport">
+  <main class="frame">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="stage"></canvas>
+    <div class="result" id="result" hidden>
+      <div class="start-card" role="alert">
+        <h2 id="result-title"></h2>
+        <p class="lead" id="result-text"></p>
+        <button class="start" id="btn-again">Play again</button>
+        <p class="fallback">Pinch the button, click it, or press <kbd>R</kbd></p>
+      </div>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="start-card">
+        <p class="lead">Squeeze lemons into your glass to win. Pinch a bomb or a watermelon and you lose!</p>
+        <button class="start" id="btn-start">Start camera</button>
+        <p class="privacy" id="overlay-msg">Everything runs on your device. Nothing is uploaded.</p>
+        <p class="fallback">No camera? Press <kbd>Esc</kbd>, then hold the mouse on a lemon to squeeze it, and drag the glass.</p>
+      </div>
+    </div>
+  </main>
+  </div>
+  <div class="below">
+  <div class="status ui" id="status">
+    <span class="chip" id="chip-camera">Camera: off</span>
+    <span class="chip" id="chip-hand">Hands: –</span>
+    <span class="chip" id="chip-glass">Glass: 0%</span>
+    <span class="chip" id="chip-count">Lemons squeezed: 0</span>
+    <span class="chip" id="chip-time">Time: 0:00</span>
+  </div>
+    <div class="hint ui" id="hint">
+      <span>Pinch only the lemons</span>
+      <span>Hold the glass with your other hand</span>
+      <span>Avoid bombs and watermelons</span>
+    </div>
+  </div>
+
+  <script type="module" src="../../assets/js/ui-20.js"></script>
+  <script type="module" src="main-19.js"></script>
+</body>
+</html>

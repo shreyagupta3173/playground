@@ -1,0 +1,62 @@
+/* Experience pages: the camera is the whole screen. On top of it, only plain white text. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #000; color: #fff; font-family: 'Outfit', system-ui, -apple-system, sans-serif; font-weight: 400; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button, select, input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+
+.viewport, .frame { position: fixed; inset: 0; }
+#video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.frame:has(.overlay:not([hidden])) #stage { opacity: 0; } /* plain black until you begin */
+
+/* ---------------- top: words floating on the picture */
+header.site, .below { position: fixed; z-index: 5; left: 0; right: 0; pointer-events: none; text-shadow: 0 0 3px rgba(0,0,0,.75), 0 1px 10px rgba(0,0,0,.55); }
+header.site { top: 0; display: flex; align-items: center; gap: 26px; padding: 18px 28px 34px; background: linear-gradient(rgba(0,0,0,.34), transparent); }
+header .toolbar { flex: 1; min-width: 0; display: flex; align-items: center; gap: 26px; }
+.title h1 { font-size: 15px; font-weight: 400; opacity: .7; white-space: nowrap; }
+.actions { margin-left: auto; display: flex; gap: 24px; }
+header a, header button { pointer-events: auto; font-size: 15px; white-space: nowrap; text-transform: lowercase; text-shadow: inherit; opacity: .92; padding: 4px 0; border-bottom: 1px solid transparent; transition: opacity .15s, border-color .15s; }
+header a:hover, header button:hover { opacity: 1; border-bottom-color: #fff; }
+header button.on { border-bottom-color: #fff; }
+
+/* ---------------- bottom: how to use it */
+.below { bottom: 0; display: flex; flex-direction: column-reverse; align-items: center; gap: 7px; padding: 40px 20px 18px; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.42)); }
+.hint { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; font-size: 15px; }
+.hint span + span::before { content: '·'; margin: 0 12px; opacity: .6; }
+.status { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; font-size: 12px; letter-spacing: .02em; }
+.chip { opacity: .72; text-transform: lowercase; }
+.chip.active { opacity: 1; }
+.chip.warn { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.ui { transition: opacity .3s; }
+body.hide-ui .ui, body.hide-ui header.site, body.hide-ui .below { opacity: 0; }
+body.hide-ui .ui, body.hide-ui .ui * { pointer-events: none; }
+
+/* ---------------- start, results, settings */
+.overlay, .result { position: absolute; z-index: 4; left: 50%; top: 50%; translate: -50% -50%; width: min(460px, 100% - 40px); }
+.result { top: 40%; z-index: 3; }
+.start-card { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.result .start-card { padding: 28px; background: rgba(0,0,0,.62); }
+.start-card h2 { font-size: 30px; font-weight: 500; }
+.lead { font-size: 18px; line-height: 1.5; }
+.start { padding: 11px 30px; border-radius: 99px; background: #fff; color: #000; font-size: 16px; text-shadow: none; }
+.start:hover { background: #ddd; }
+.start:disabled { opacity: .6; cursor: default; }
+.privacy, .fallback { font-size: 13px; line-height: 1.6; opacity: .6; }
+.privacy.error { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+kbd { font: 12px ui-monospace, monospace; }
+.settings { position: fixed; z-index: 8; top: 62px; right: 28px; width: 280px; display: grid; gap: 16px; padding: 18px; font-size: 14px; background: rgba(0,0,0,.72); }
+.settings label { display: grid; gap: 7px; }
+.settings label.check { display: flex; align-items: center; gap: 9px; }
+.settings select { background: #000; border: 0; border-bottom: 1px solid #fff; padding: 4px 0; }
+.settings input { accent-color: #fff; }
+.debug { position: absolute; z-index: 3; top: 62px; left: 28px; padding: 10px 12px; font: 12px/1.45 ui-monospace, monospace; background: rgba(0,0,0,.65); pointer-events: none; min-width: 230px; }
+
+@media (max-width: 760px) {
+  header.site { flex-wrap: wrap; gap: 6px 16px; padding: 12px 14px 28px; }
+  header .toolbar { gap: 14px; flex-wrap: wrap; } .actions { gap: 14px; }
+  header a, header button, .title h1 { font-size: 13px; }
+  .hint { font-size: 13px; flex-direction: column; } .hint span + span::before { content: none; }
+}

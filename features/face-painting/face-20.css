@@ -1,0 +1,43 @@
+/* Face Painting over the full-screen camera: paints float down the left side, tools are plain words.
+   The only colours are the paints themselves. */
+.studio { user-select: none; -webkit-user-select: none; }
+.palette-panel { position: fixed; z-index: 4; left: 24px; top: 50%; translate: 0 -50%; max-height: calc(100% - 150px); overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 8px;
+  text-shadow: 0 0 3px rgba(0,0,0,.75), 0 1px 10px rgba(0,0,0,.55); }
+.palette, #pots { display: contents; }
+.palette { display: grid; grid-template-columns: repeat(3, min(30px, 4.2vh)); gap: 11px; }
+.pot, .mix { position: relative; width: 100%; aspect-ratio: 1; border: 0; border-radius: 50%; background: var(--pot); cursor: pointer; box-shadow: 0 0 0 1px rgba(255,255,255,.55), 0 1px 6px rgba(0,0,0,.4); transition: scale .12s; }
+.pot:hover, .mix:hover { scale: 1.15; }
+.pot[aria-pressed="true"] { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
+.mix { display: grid; place-items: center; background: transparent; font-size: 18px; line-height: 1; }
+.mix input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.tool-row { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.tool-row button { font-size: 15px; text-transform: lowercase; text-shadow: inherit; opacity: .7; border-bottom: 1px solid transparent; }
+.tool-row button:hover { opacity: 1; }
+.tool-row button[aria-pressed="true"] { opacity: 1; border-bottom-color: #fff; }
+.size { display: block; width: 112px; }
+.size .dot { display: none; }
+.size input { width: 100%; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+.size input::-webkit-slider-runnable-track { height: 1px; background: #fff; box-shadow: 0 0 5px rgba(0,0,0,.8); }
+.size input::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 5px rgba(0,0,0,.6); }
+.size input::-moz-range-track { height: 1px; background: #fff; }
+.size input::-moz-range-thumb { width: 13px; height: 13px; border: 0; border-radius: 50%; background: #fff; }
+
+/* the brush (or eraser) in your hand */
+#brush-cursor, #brush-ring { position: fixed; left: 0; top: 0; z-index: 20; pointer-events: none; }
+#brush-cursor { width: 0; height: 0; }
+#brush-cursor svg { position: absolute; left: -4px; top: -56px; width: 60px; height: 60px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+#brush-cursor .tip { fill: var(--paint); stroke: #fff; stroke-width: 1; }
+#brush-cursor .eraser-icon, #brush-cursor[data-tool="eraser"] .brush-icon { display: none; }
+#brush-cursor[data-tool="eraser"] .eraser-icon { display: block; left: -17px; top: -43px; }
+#brush-ring { border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
+#stage { cursor: none; }
+@media (max-width: 760px) { .palette-panel { left: 8px; gap: 12px; } .palette { grid-template-columns: repeat(2, 26px); gap: 9px; } }
+@media (max-height: 640px) { .palette-panel { gap: 10px; } .palette { grid-template-columns: repeat(5, 22px); gap: 8px; } .tool-row { flex-direction: row; gap: 14px; } }
+
+/* version 20: the same darker shadow for the tool words and the slider */
+.palette-panel { text-shadow: 0 0 2px rgba(0,0,0,.95), 0 1px 5px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.75), 0 0 28px rgba(0,0,0,.5); }
+/* a soft shade down the left edge, with no box edges */
+.studio::before { content: ''; position: fixed; z-index: 3; left: 0; top: 0; bottom: 0; width: 240px; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.42), rgba(0,0,0,.18) 50%, transparent); }
+.tool-row button { opacity: .92; }
+.pot, .mix { box-shadow: 0 0 0 1px rgba(255,255,255,.6), 0 2px 12px rgba(0,0,0,.65); }
+.pot[aria-pressed="true"] { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff, 0 2px 14px rgba(0,0,0,.7); }
