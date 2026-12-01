@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/ui-13.css">
+  <script>try { if (localStorage.getItem('playground-mode') === 'light') document.documentElement.dataset.mode = 'light'; } catch {}</script>
+</head>
+<body class="home" data-theme="home">
+  <main class="home-main">
+    <div class="hero">
+      <h1>Playground</h1>
+      <p>A little space to play, create, and try whimsical webcam experiences.</p>
+      <svg viewBox="0 0 250 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12C50 -2 90 22 140 14S210 2 248 8C215 8 180 22 135 21S55 8 2 12Z"/></svg>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="home-foot">🔒 Your camera feed never leaves your device.</p>
+  </main>
+
+  <script type="module" src="assets/js/ui-16.js"></script>
+  <script type="module" src="assets/js/home-16.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sand Shower · Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/ui-13.css">
+  <script>try { if (localStorage.getItem('playground-mode') === 'light') document.documentElement.dataset.mode = 'light'; } catch {}</script>
+</head>
+<body class="experience" data-theme="sand">
+  <div class="toolbar ui">
+    <div class="title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14M5 21h14M7 3c0 6 5 6 5 9s-5 3-5 9M17 3c0 6-5 6-5 9s5 3 5 9"/></svg><h1>Sand Shower</h1></div>
+    <div class="actions">
+      <button class="pill" id="btn-snap" title="Vanish or return (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 9-12h-6z"/></svg><span class="label">Snap</span></button>
+      <button class="pill" id="btn-capture" title="Take a picture of the room without you (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="label">Capture background</span></button>
+      <button class="pill" id="btn-clear" title="Clear the sand (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span class="label">Clear sand</span></button>
+    </div>
+  </div>
+
+
+  <div class="viewport">
+  <main class="frame">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="stage"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="start-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14M5 21h14M7 3c0 6 5 6 5 9s-5 3-5 9M17 3c0 6-5 6-5 9s5 3 5 9"/></svg>
+        <p class="lead">Raise your hand to pour sand. Snap to vanish, and snap again to return.</p>
+        <button class="start" id="btn-start">Start camera</button>
+        <p class="privacy" id="overlay-msg">Everything runs on your device. Nothing is uploaded.</p>
+        <p class="fallback">No camera? Press <kbd>Esc</kbd> to try it on a stand-in figure: drag up and down for sand, and press <kbd>S</kbd> to snap.</p>
+      </div>
+    </div>
+  </main>
+  </div>
+
+  <div class="below">
+  <div class="status ui" id="status">
+    <span class="chip" id="chip-camera">Camera: –</span>
+    <span class="chip" id="chip-hand">Hand: –</span>
+    <span class="chip" id="chip-sand">Sand: 0%</span>
+    <span class="chip" id="chip-you">You: here</span>
+  </div>
+    <div class="hint ui" id="hint">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18M6 21h12M7 3c0 6 5 6 5 9s-5 3-5 9M17 3c0 6-5 6-5 9s5 3 5 9"/></svg>Raise your hand for more sand</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 9-12h-6z"/></svg>Snap your fingers to vanish</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/></svg>Snap again to return</span>
+    </div>
+  </div>
+
+  <script type="module" src="../../assets/js/ui-14.js"></script>
+  <script type="module" src="main-12.js"></script>
+</body>
+</html>
