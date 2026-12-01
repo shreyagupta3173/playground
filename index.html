@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mirror Lab</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <style>
+    body { min-height: 100%; background: radial-gradient(1200px 600px at 20% -10%, #1b2a3a 0%, transparent 60%), radial-gradient(900px 500px at 110% 10%, #2a2140 0%, transparent 55%), var(--bg); }
+    header { max-width: 980px; margin: 0 auto; padding: 64px 24px 24px; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 8px; letter-spacing: -.02em; }
+    header p { color: var(--muted); margin: 0; font-size: 1.1rem; }
+    main { max-width: 980px; margin: 0 auto; padding: 16px 24px 64px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .card { display: block; padding: 22px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); color: var(--text); transition: transform .15s, border-color .15s; }
+    a.card:hover { transform: translateY(-3px); border-color: var(--accent); text-decoration: none; }
+    .card .icon { font-size: 2.2rem; }
+    .card h2 { margin: 10px 0 6px; font-size: 1.25rem; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.45; }
+    .card.soon { opacity: .5; border-style: dashed; }
+    .tag { display: inline-block; margin-top: 14px; font-size: .8rem; color: var(--accent); }
+    footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mirror Lab</h1>
+    <p>Playful camera experiments that run entirely in your browser.</p>
+  </header>
+  <main id="features"></main>
+  <footer>Your camera feed never leaves your device.</footer>
+  <script type="module">
+    import { FEATURES } from './assets/js/features.js';
+    const root = document.getElementById('features');
+    for (const f of FEATURES) {
+      const el = document.createElement(f.status === 'ready' ? 'a' : 'div');
+      el.className = 'card' + (f.status === 'ready' ? '' : ' soon');
+      if (f.href) el.href = f.href;
+      el.innerHTML = `<div class="icon">${f.icon}</div><h2></h2><p></p><span class="tag">${f.status === 'ready' ? 'Open →' : 'Coming soon'}</span>`;
+      el.querySelector('h2').textContent = f.title;
+      el.querySelector('p').textContent = f.description;
+      root.appendChild(el);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* Shared styles for every Mirror Lab page */
+:root {
+  --bg: #0b0f14;
+  --panel: rgba(18, 24, 32, 0.72);
+  --panel-solid: #121820;
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #e9eef3;
+  --muted: #9aa7b4;
+  --accent: #8fd3ff;
+  --accent-2: #c6b8ff;
+  --danger: #ff8f8f;
+  --radius: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--font); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, select, input { font: inherit; color: inherit; }
+.btn {
+  border: 1px solid var(--line); background: var(--panel); color: var(--text);
+  padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: background .15s, border-color .15s, transform .1s;
+}
+.btn:hover { background: rgba(40, 52, 66, 0.85); border-color: rgba(255,255,255,.25); }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b0f14; border: none; font-weight: 600; }
+.btn.on { border-color: var(--accent); color: var(--accent); }
+kbd {
+  font-family: ui-monospace, monospace; font-size: .8em; padding: 1px 6px;
+  border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: rgba(255,255,255,.05);
+}

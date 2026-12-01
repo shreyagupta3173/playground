@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fog Mirror · Mirror Lab</title>
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="fog-mirror.css">
+</head>
+<body>
+  <video id="video" playsinline muted autoplay></video>
+  <canvas id="stage"></canvas>
+
+  <div class="topbar ui">
+    <a class="btn" href="../../index-2.html" title="Back to all features">← Mirror Lab</a>
+    <div class="title">🌫️ Fog Mirror</div>
+    <div class="actions">
+      <button class="btn" id="btn-fog" title="Fog the whole screen (F)">Fog all</button>
+      <button class="btn" id="btn-clear" title="Clear all fog (C)">Clear</button>
+      <button class="btn" id="btn-settings" title="Settings">⚙︎</button>
+      <button class="btn" id="btn-debug" title="Debug overlay (D)">Debug</button>
+    </div>
+  </div>
+
+  <div class="settings ui" id="settings" hidden>
+    <label>Fist does
+      <select id="set-fist">
+        <option value="clear">Wipe it all clean</option>
+        <option value="fog">Re-fog (erase writing only)</option>
+      </select>
+    </label>
+    <label>Pen size <input type="range" id="set-pen" min="0.5" max="2" step="0.1" value="1"></label>
+    <label>Mouth sensitivity <input type="range" id="set-mouth" min="0.12" max="0.6" step="0.01" value="0.3"></label>
+    <label class="check"><input type="checkbox" id="set-drips" checked> Water drips from writing</label>
+    <label class="check"><input type="checkbox" id="set-evap"> Fog slowly evaporates</label>
+  </div>
+
+  <div class="status ui" id="status">
+    <span class="chip" id="chip-face">Face: –</span>
+    <span class="chip" id="chip-mouth">Mouth: –</span>
+    <span class="chip" id="chip-hand">Hand: –</span>
+  </div>
+  <div class="hint ui" id="hint">😮 Open your mouth to fog the glass · 🤏 Pinch to write · ✊ Fist to wipe</div>
+
+  <pre class="debug" id="debug" hidden></pre>
+
+  <div class="overlay" id="overlay">
+    <div class="card">
+      <div class="big">🌫️</div>
+      <h1>Fog Mirror</h1>
+      <p>Breathe on the screen like a cold window. Open your mouth to fog it up, pinch your thumb and index finger together like a pen to write in the fog, and make a fist to wipe it away.</p>
+      <button class="btn primary" id="btn-start">Start camera</button>
+      <p class="small" id="overlay-msg">Everything runs on your device. Nothing is uploaded.</p>
+      <p class="small muted">No camera? Press <kbd>Esc</kbd>, then hold <kbd>Space</kbd> to breathe at the cursor, drag to write, <kbd>Shift</kbd>+drag to wipe.</p>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

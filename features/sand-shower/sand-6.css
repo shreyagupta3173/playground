@@ -1,0 +1,24 @@
+/* Sand slider on the right edge. The rest of the layout comes from fog-mirror.css. */
+.sand-panel {
+  right: 18px; top: 50%; transform: translateY(-50%); width: 76px; padding: 16px 0;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 40px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: .85rem;
+}
+.sand-panel output { font-variant-numeric: tabular-nums; color: var(--muted); }
+#sand {
+  writing-mode: vertical-lr; direction: rtl; /* bottom = 0, top = full */
+  width: 34px; height: min(46vh, 360px); margin: 0; cursor: pointer;
+  -webkit-appearance: none; appearance: none; background: transparent;
+}
+#sand::-webkit-slider-runnable-track {
+  width: 10px; border-radius: 99px; margin: 0 auto;
+  background: linear-gradient(to top, rgba(255,255,255,.12), rgba(255,255,255,.55));
+}
+#sand::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 30px; height: 30px; margin-left: -10px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 16px rgba(255,255,255,.75); cursor: grab;
+}
+#sand::-moz-range-track { width: 10px; border-radius: 99px; background: rgba(255,255,255,.3); }
+#sand::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: #fff; }
+.settings { right: 110px; }
